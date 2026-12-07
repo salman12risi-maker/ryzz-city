@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0d1114" />
+  <link rel="stylesheet" href="./src/style.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/",
+      "@dimforge/rapier3d-compat": "https://cdn.jsdelivr.net/npm/@dimforge/rapier3d-compat@0.21.0/rapier.es.js"
+    }
+  }
+  </script>
+  <title>RYZZ CITY | Open World Prototype</title>
+</head>
+<body>
+<div id="game-shell">
+  <canvas id="game"></canvas>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">R</span><div><strong>RYZZ CITY</strong><small>OPEN WORLD / PROTOTYPE 0.1</small></div></div>
+    <div class="top-status"><span class="status-dot"></span><span id="world-status">WORLD STREAMING</span></div>
+  </header>
+  <section class="hud-left glass">
+    <div class="eyebrow">CURRENT AREA</div><div id="area-name" class="area-name">North District</div>
+    <div class="coordinates" id="coordinates">X 000 · Z 000</div><div class="hud-divider"></div>
+    <div class="stat-row"><span>MODE</span><strong id="mode-label">ON FOOT</strong></div>
+    <div class="stat-row"><span>VEHICLE</span><strong id="vehicle-label">SEDAN 01</strong></div>
+  </section>
+  <section class="hud-right glass">
+    <div class="eyebrow">VEHICLE TELEMETRY</div><div class="speed-line"><strong id="speed">000</strong><span>KM/H</span></div>
+    <div class="meter-label"><span>BODY CONDITION</span><strong id="damage-value">100%</strong></div>
+    <div class="meter"><i id="damage-meter"></i></div><div class="meter-note" id="damage-note">NO DAMAGE DETECTED</div>
+  </section>
+  <div id="center-message" class="center-message">WASD / ARROW KEYS TO MOVE</div>
+  <div class="bottom-left glass controls-help" id="keyboard-help">
+    <div class="help-row"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>MOVE / DRIVE</span></div>
+    <div class="help-row"><kbd>SHIFT</kbd><span>SPRINT</span><kbd>SPACE</kbd><span>JUMP / HANDBRAKE</span></div>
+    <div class="help-row"><kbd>E</kbd><span>ENTER / EXIT VEHICLE</span><kbd>R</kbd><span>RESET CAR</span></div>
+    <div class="help-row"><kbd>MOUSE</kbd><span>DRAG TO ROTATE CAMERA</span></div>
+  </div>
+  <div class="bottom-right actions">
+    <label class="asset-button" for="character-file">IMPORT CHARACTER GLB</label>
+    <input id="character-file" type="file" accept=".glb,model/gltf-binary" />
+    <button id="camera-reset" class="asset-button secondary">RESET CAMERA</button>
+  </div>
+  <div class="mobile-controls" id="mobile-controls">
+    <div class="mobile-pad">
+      <button data-key="KeyW" class="touch-key up">▲</button>
+      <div class="touch-middle"><button data-key="KeyA" class="touch-key">◀</button><button data-key="KeyS" class="touch-key">▼</button><button data-key="KeyD" class="touch-key">▶</button></div>
+    </div>
+    <div class="mobile-actions">
+      <button data-key="Space" class="touch-key wide">JUMP / BRAKE</button>
+      <button data-key="ShiftLeft" class="touch-key wide">SPRINT</button>
+      <button data-key="KeyE" class="touch-key wide accent">ENTER / EXIT</button>
+    </div>
+  </div>
+  <div class="loading-screen" id="loading-screen">
+    <div class="loading-logo">RYZZ<span>CITY</span></div><div class="loading-track"><i id="loading-progress"></i></div>
+    <p id="loading-text">INITIALIZING WORLD PHYSICS</p>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

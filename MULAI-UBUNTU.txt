@@ -1,0 +1,16 @@
+RYZZ CITY - CARA MULAI DI UBUNTU
+
+1. Buka Terminal.
+2. Jalankan:
+   git clone https://github.com/salman12risi-maker/ryzz-city.git
+   cd ryzz-city
+   bash START-UBUNTU.sh
+3. Browser terbuka ke http://127.0.0.1:8000.
+4. Jangan tutup Terminal saat bermain.
+5. Tekan Ctrl+C untuk menghentikan server.
+
+Jika Python 3 belum ada:
+sudo apt update && sudo apt install python3 -y
+
+Jika port 8000 sibuk:
+PORT=8001 bash START-UBUNTU.sh
